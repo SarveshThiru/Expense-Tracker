@@ -1,0 +1,379 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.container { max-width: 1000px; margin: 20px auto; padding: 10px; font-family: Arial, sans-serif;}
+.top-row { display:flex; gap: 20px; align-items:flex-start; }
+.expense-form { display:grid; grid-template-columns: 1fr 1fr; gap:10px; width: 60%; }
+.expense-form > div { display:flex; flex-direction:column; }
+.expense-form label { font-weight:600; margin-bottom:4px; }
+.expense-form input, .expense-form select { padding:6px; }
+.actions { display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+.actions button { padding:8px 12px; }
+.export button { margin-right:8px; }
+.expense-table, .summary-table { width:100%; border-collapse:collapse; margin-top:10px; }
+.expense-table th, .expense-table td, .summary-table th, .summary-table td { border:1px solid #ddd; padding:8px; text-align:left;}
+.modal-backdrop { position:fixed; inset:0; background: rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; }
+.modal { background:white; padding:20px; border-radius:6px; width: 400px; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  transition: background 0.3s ease;
+}
+
+.container.dark {
+  background: #1e1e1e;
+  color: white;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.summary-btn:hover {
+  background: #45a049;
+}
+
+.export button {
+  margin-left: 5px;
+  background: #2196F3;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.export button:hover {
+  background: #1976D2;
+}
+
+.theme-toggle {
+  padding: 6px 12px;
+  border: none;
+  background: #ff9800;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #e68900;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.dark hr {
+  border-color: #555;
+}
+/* App.css */
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+.main-content {
+  flex: 1;
+  background: #f5f6f8;
+  padding: 20px;
+  overflow-y: auto;
+}
+.sidebar {
+  width: 220px;
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-title {
+  padding: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #1a252f;
+}
+.sidebar nav button {
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar nav button:hover {
+  background: #34495e;
+}
+
+/* Dashboard.css */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.card-row {
+  display: flex;
+  gap: 15px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  flex: 1;
+  font-weight: bold;
+}
+.charts-row {
+  display: flex;
+  gap: 20px;
+}
+.chart-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.expense-form,
+.expense-table {
+  width: 100%;
+  max-width: 100%;
+}
+
+.expense-form input,
+.expense-form select {
+  margin: 5px;
+  padding: 8px;
+}
+
+.expense-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.expense-table th,
+.expense-table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+.expense-table th {
+  background-color: #f4f4f4;
+}
+
+button {
+  cursor: pointer;
+}
+
+.edit-btn, .delete-btn, .save-btn, .cancel-btn, .add-btn {
+  margin: 2px;
+  padding: 5px 8px;
+}
+
+@media (max-width: 600px) {
+  .expense-table, .expense-table thead, .expense-table tbody, .expense-table th, .expense-table td, .expense-table tr {
+    display: block;
+    width: 100%;
+  }
+  .expense-table tr {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+  }
+  .expense-table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px;
+  }
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2, .modal h3 {
+  text-align: center;
+}
+
+.filter-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.modal-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.modal-actions button {
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.add-btn {
+  width: 100%;
+  background: #ccc;
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #bbb;
+}
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.expense-table th,
+.expense-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.expense-table th {
+  background-color: #f8f8f8;
+  font-weight: bold;
+}
+
+.expense-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.expense-table tr:hover {
+  background-color: #f1f1f1;
+}
+.expense-table-wrapper {
+  max-height: 400px; /* adjust as needed */
+  overflow-y: auto;
+  border: 1px solid #ccc;
+}
+
+.expense-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.expense-table th,
+.expense-table td {
+  padding: 8px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.expense-table th {
+  background-color: #f4f4f4;
+  position: sticky;
+  top: 0; /* Keep headers fixed while scrolling */
+  z-index: 1;
+}
